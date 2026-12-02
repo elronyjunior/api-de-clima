@@ -1,0 +1,28 @@
+# Gerado pela Fábrica de Software: instala as dependências, compila e roda
+# os testes do código gerado a cada push e pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: node
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Testes
+        run: npm test
